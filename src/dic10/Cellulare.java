@@ -67,7 +67,7 @@ public class Cellulare {
 		}
 				
 	}
-	//metodo worker per stampare il menu
+	//metodo per stampare il menu
 			public void stampaMenu() {
 				
 			}
