@@ -9,6 +9,7 @@ public class Cellulare {
 	
 	public void gestisciMenu(){ // metodo dove si possono gestire le varie opzioni del menu
 		
+		
 		int opzione = input.nextInt();
 		switch(opzione) {
 			case 1: 
@@ -69,7 +70,15 @@ public class Cellulare {
 	}
 	//metodo per stampare il menu
 			public void stampaMenu() {
-				
+				System.out.println("=== MENÙ ===");
+			    System.out.println("1) Ricarica");
+			    System.out.println("2) Imposta tariffa");
+			    System.out.println("3) Chiama");
+			    System.out.println("4) Visualizza Credito");
+			    System.out.println("5) Contatore chiamate");
+			    System.out.println("6) Azzera contatore");
+			    System.out.println("7) Spegni");
+			    System.out.print("Scegli un'opzione: ");
 			}
 			
 	
