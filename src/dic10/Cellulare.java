@@ -56,7 +56,7 @@ public class Cellulare {
 						if ( (simboliConsentiti < '0' || simboliConsentiti > '9')
 							&& simboliConsentiti != '+'
 							&& simboliConsentiti != '*'
-							&& simboliConsentiti != '#') { // controllo ASCII: se i caratteri sono fuori da questi intervalli (numeri e caratteri come "+","#" e "*"...
+							&& simboliConsentiti != '#') { // se il singolo carattere corrente non è un numero e non è nessuno dei simboli consentiti (+, *, #)...
 							numeroValido = false; // ...il contatto inserito non è valido
 							break; // interrompe il ciclo for quando finisce il controllo
 							
