@@ -10,7 +10,7 @@ public class Cellulare {
 		
 		public void ricarica() { // inizio metodo ricarica()
 				System.out.println("1) Ricarica");
-				System.out.println("Secgli queste opzioni di importo: €5, €10 o €25 " );
+				System.out.println("Scegli queste opzioni di importo in euro per ricaricare: 5 | 10 | 25" );
 					int scelta = input.nextInt();
 						if (scelta == 5){
 							creditoDisponibile = creditoDisponibile + 5; // il credito disponibile è ora a 5 euro
@@ -32,7 +32,7 @@ public class Cellulare {
 					int soldi = input.nextInt(); // se l'utente scrive quindici...
 						tariffa = soldi/100.0; //... nella variabile tariffa verrà salvato come 0.15 
 							if(tariffa < 0) { // la tariffa non può essere un numero negativo
-								System.out.println("tariffa inserita non valida!");
+								System.out.println("Tariffa inserita non valida!");
 								tariffa = 0.0; // annulla un valore negativo inseristo
 							}else {
 								System.out.println("La tua tariffa di  €" + tariffa + " al minuto è stata attivata");
@@ -43,32 +43,50 @@ public class Cellulare {
 			public void chiama() { // inizio metodo chiamata()
 				System.out.println("3) Chiama");
 					 if(creditoDisponibile <= 0 || tariffa <= 0){ // controllo se il credito è a zero prima di far provare l'utente a effettuare la chiamata
-						System.out.println("Credito esaurito per effettuare la chiamata!/ tariffa inesistente!");
-						return;	
+						System.out.println("Credito esaurito o tariffa non impostata!");
+						return;	// fa ritornare l'utente al menu principale
 					 }
 					System.out.println("Digita il numero da comporre: ");
 					String numeroDiTelefono = input.next(); 
-					System.out.println("Per quanti minuti vuoi effettuare la chaiamata?");
+					boolean numeroValido = true; // variabile booleana che determina se il numero telefonico immesso dall'utente è valido o no
+					
+					for (int i = 0; i < numeroDiTelefono.length(); i++) { // ciclo for usato per analizzare ogni singolo carattere immesso dall'utente
+						char simboliConsentiti = numeroDiTelefono.charAt(i); // estrae il carattere alla posizioni i
+						
+						if ( (simboliConsentiti < '0' || simboliConsentiti > '9')
+							&& simboliConsentiti != '+'
+							&& simboliConsentiti != '*'
+							&& simboliConsentiti != '#') { // controllo ASCII: se i caratteri sono fuori da questi intervalli (numeri e caratteri come "+","#" e "*"...
+							numeroValido = false; // ...il contatto inserito non è valido
+							break; // interrompe il ciclo for quando finisce il controllo
+							
+						}
+				}// fine ciclo for 
+					
+					if ( numeroValido == false) { // gestione del risultato del controllo
+						System.out.println("Errore: Il numero telefonico inserito contiene caratteri non validi!"); // avviso di errore 
+						return; // fa ritornare l'utente al menu principale 
+					}
+					
+					System.out.println("Per quanti minuti vuoi effettuare la chiamata?");
 					int minuti = input.nextInt();
 						if(minuti < 0) {
 							System.out.println("Dato inserito non valido!");
 						}
 						else {
-							System.out.println("La chiamata in corso verso il numero " + numeroDiTelefono + " per " + minuti + " minuti.");
 
 							double costoChiamata = tariffa*minuti; 
 							// gestione del credito: la chiamata verrà effettuata ma il credito andrà a zero
 								if(costoChiamata > creditoDisponibile) {
-									System.out.println("Attenzione! il costo totale (" + costoChiamata + " €) supera il tuo credito residuo.");
-									System.out.println("La chiamata verrà effettuata ma si interromperà prima del previsto.");
+									System.out.println("Attenzione! Il costo totale (" + costoChiamata + " €) supera il tuo credito residuo.");
+									System.out.println("La chiamata in corso verso il numero " + numeroDiTelefono + " si interromperà prima dei " + minuti + " minuti previsti");														
 									creditoDisponibile = 0;
 									chiamateEffettuate = chiamateEffettuate + 1;
 								} else { // il credito è sufficiente per effettuare la chiamata
 									 creditoDisponibile = creditoDisponibile - costoChiamata; 
 							            chiamateEffettuate = chiamateEffettuate + 1;
 							            
-							            System.out.println("Chiamata in corso...");
-							            System.out.println("Chiamata conclusa con successo.");
+							            System.out.println("Chiamata in corso verso il numero " + numeroDiTelefono + " per " + minuti + " minuti...");							            										System.out.println("Chiamata conclusa con successo.");
 							            System.out.println("Costo dell'operazione: " + costoChiamata + "€");
 									
 								}
