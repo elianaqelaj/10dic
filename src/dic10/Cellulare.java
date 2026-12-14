@@ -81,16 +81,16 @@ public class Cellulare {
 									System.out.println("Attenzione! Il costo totale (" + costoChiamata + " €) supera il tuo credito residuo.");
 									System.out.println("La chiamata in corso verso il numero " + numeroDiTelefono + " si interromperà prima dei " + minuti + " minuti previsti");														
 									creditoDisponibile = 0;
-									chiamateEffettuate = chiamateEffettuate + 1;
+									
 								} else { // il credito è sufficiente per effettuare la chiamata
 									 creditoDisponibile = creditoDisponibile - costoChiamata; 
-							            chiamateEffettuate = chiamateEffettuate + 1;
+							           
 							            
 							            System.out.println("Chiamata in corso verso il numero " + numeroDiTelefono + " per " + minuti + " minuti...");							            										System.out.println("Chiamata conclusa con successo.");
 							            System.out.println("Costo dell'operazione: " + costoChiamata + "€");
 									
 								}
-						}
+						} chiamateEffettuate = chiamateEffettuate + 1;
 			}// fine metodo chiamata()
 			
 			public void visualizzaCredito() { // inizio metodo visualizzaCredito()
