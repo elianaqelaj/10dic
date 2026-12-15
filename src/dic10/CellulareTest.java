@@ -6,7 +6,7 @@ public class CellulareTest {
 
 	public static void main(String[] args) {
 		  Cellulare mioTelefono = new Cellulare();
-		  try (Scanner input = new Scanner(System.in)) {
+		  Scanner input = new Scanner(System.in);
 			while (true) {
 				  mioTelefono.stampaMenu();
 			  int opzione = input.nextInt();
@@ -32,6 +32,7 @@ public class CellulareTest {
 				  case 7:
 					  mioTelefono.spegni();
 					  System.exit(0);
+					  input.close();
 					  break;
 					  
 				  } // fine switch
@@ -39,5 +40,5 @@ public class CellulareTest {
 		}		  
   }// fine metodo
 
-}
+
 
